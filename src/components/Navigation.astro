@@ -100,7 +100,7 @@ function isActive(href: string): boolean {
           class="mobile-menu-button p-2 rounded-md text-gray-600 hover:text-primary-600 hover:bg-primary-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-inset"
           aria-expanded="false"
         >
-          <span class="sr-only">Open main menu</span>
+          <span class="sr-only">{t('nav.openMenu')}</span>
           <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -127,7 +127,7 @@ function isActive(href: string): boolean {
         <!-- Mobile Language Switcher -->
         <div class="pt-4 pb-2 border-t border-gray-200">
           <div class="flex items-center justify-between px-3">
-            <span class="text-sm font-medium text-gray-700">Langue / Language:</span>
+            <span class="text-sm font-medium text-gray-700">{t('nav.language')}</span>
             <div class="flex items-center bg-gray-100 rounded-lg p-1">
               <a
                 href={getLocalizedPath(currentRoute, 'fr')}

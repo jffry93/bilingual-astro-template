@@ -5,10 +5,19 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 // Set PUBLIC_TURNSTILE_SITE_KEY (and TURNSTILE_SECRET_KEY on the server) to turn on Cloudflare Turnstile.
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+// Option values the contact API accepts; labels come from contact.subjects.* in the locale files.
+const subjects = ['quote', 'consultation', 'renovation', 'construction', 'other'] as const;
 ---
 
 <div class="bg-white rounded-2xl shadow-lg p-8 lg:p-12">
-  <form id="contact-form" class="space-y-6">
+  <form
+    id="contact-form"
+    class="space-y-6"
+    data-submit={t('contact.submit')}
+    data-sending={t('contact.sending')}
+    data-unexpected={t('contact.api.unexpected')}
+    data-network-error={t('contact.networkError')}
+  >
     <input type="hidden" name="lang" value={lang} />
 
     <!-- Honeypot: hidden from people, filled in by simple bots -->
@@ -27,7 +36,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
           required
           maxlength="100"
           class="form-input"
-          placeholder={lang === 'fr' ? 'Votre nom complet' : 'Your full name'}
+          placeholder={t('contact.namePlaceholder')}
         />
       </div>
       
@@ -40,7 +49,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
           required
           maxlength="254"
           class="form-input"
-          placeholder={lang === 'fr' ? 'votre@email.com' : 'your@email.com'}
+          placeholder={t('contact.emailPlaceholder')}
         />
       </div>
     </div>
@@ -61,24 +70,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       <div>
         <label for="subject" class="form-label">{t('contact.subject')}</label>
         <select id="subject" name="subject" required class="form-input">
-          <option value="">
-            {lang === 'fr' ? 'Sélectionnez un sujet' : 'Select a subject'}
-          </option>
-          <option value="quote">
-            {lang === 'fr' ? 'Demande de devis' : 'Quote request'}
-          </option>
-          <option value="consultation">
-            {lang === 'fr' ? 'Consultation gratuite' : 'Free consultation'}
-          </option>
-          <option value="renovation">
-            {lang === 'fr' ? 'Projet de rénovation' : 'Renovation project'}
-          </option>
-          <option value="construction">
-            {lang === 'fr' ? 'Nouvelle construction' : 'New construction'}
-          </option>
-          <option value="other">
-            {lang === 'fr' ? 'Autre' : 'Other'}
-          </option>
+          <option value="">{t('contact.subjectPlaceholder')}</option>
+          {subjects.map((subject) => (
+            <option value={subject}>{t(`contact.subjects.${subject}`)}</option>
+          ))}
         </select>
       </div>
     </div>
@@ -92,10 +87,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         required
         maxlength="5000"
         class="form-textarea"
-        placeholder={lang === 'fr' 
-          ? 'Décrivez votre projet en détail...' 
-          : 'Describe your project in detail...'
-        }
+        placeholder={t('contact.messagePlaceholder')}
       ></textarea>
     </div>
 
@@ -114,10 +106,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:ring-primary-500"
       />
       <label for="privacy" class="ml-2 text-sm text-gray-700">
-        {lang === 'fr' 
-          ? 'J\'accepte que mes données soient utilisées pour me recontacter concernant ma demande.'
-          : 'I agree that my data may be used to contact me regarding my inquiry.'
-        }
+        {t('contact.consent')}
       </label>
     </div>
 
@@ -143,10 +132,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       <div>
         <h3 class="text-green-800 font-semibold mb-1">{t('contact.success')}</h3>
         <p class="text-green-700 text-sm">
-          {lang === 'fr' 
-            ? 'Nous vous répondrons dans les plus brefs délais.' 
-            : 'We will respond to you as soon as possible.'
-          }
+          {t('contact.successDetail')}
         </p>
       </div>
     </div>
@@ -186,7 +172,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const errorMessage = document.getElementById('error-message');
   const errorText = document.getElementById('error-text');
 
-  const isFr = document.documentElement.lang.startsWith('fr');
+  // Translated strings are rendered onto the form as data attributes.
+  const strings = form?.dataset ?? {};
 
   if (form) {
     form.addEventListener('submit', async (e) => {
@@ -194,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
       
       // Show loading state
       submitButton.disabled = true;
-      if (submitText) submitText.textContent = isFr ? 'Envoi en cours...' : 'Sending...';
+      if (submitText) submitText.textContent = strings.sending ?? '';
       if (loadingIcon) {
         loadingIcon.classList.remove('hidden');
       }
@@ -222,7 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           // Show error message
           if (errorMessage && errorText) {
-            errorText.textContent = result.message || (isFr ? 'Une erreur inattendue est survenue.' : 'An unexpected error occurred.');
+            errorText.textContent = result.message || strings.unexpected || '';
             errorMessage.classList.remove('hidden');
             errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
@@ -230,9 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (error) {
         // Show error message
         if (errorMessage && errorText) {
-          errorText.textContent = isFr
-            ? 'Erreur réseau. Vérifiez votre connexion et réessayez.'
-            : 'Network error. Please check your connection and try again.';
+          errorText.textContent = strings.networkError ?? '';
           errorMessage.classList.remove('hidden');
           errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
@@ -240,7 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Reset button state
         submitButton.disabled = false;
         if (submitText) {
-          submitText.textContent = isFr ? 'Envoyer le message' : 'Send Message';
+          submitText.textContent = strings.submit ?? '';
         }
         // A Turnstile token is single use, so get a fresh one for the next attempt.
         window.turnstile?.reset();
