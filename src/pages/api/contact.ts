@@ -1,11 +1,27 @@
 import type { APIRoute } from 'astro';
-import { Resend } from 'resend';
 import { siteConfig } from '../../config.js';
 
 // Runs on demand on the Worker; every other route is prerendered at build time.
 export const prerender = false;
 
 type Lang = 'fr' | 'en';
+
+/**
+ * Cloudflare Email Service send binding (`send_email` in wrangler.jsonc, named EMAIL).
+ * Typed here because the generated worker types only describe the older raw-MIME API.
+ * https://developers.cloudflare.com/email-service/api/send-emails/workers-api/
+ */
+type EmailAddress = string | { email: string; name?: string };
+interface EmailBinding {
+  send(message: {
+    from: EmailAddress;
+    to: EmailAddress | EmailAddress[];
+    subject: string;
+    html?: string;
+    text?: string;
+    replyTo?: EmailAddress;
+  }): Promise<{ messageId: string }>;
+}
 
 // Limits keep a single submission from carrying a huge payload into an email.
 const MAX_LENGTH = { name: 100, email: 254, phone: 30, message: 5000 } as const;
@@ -160,12 +176,12 @@ export const POST: APIRoute = async ({ request, locals }) => {
       }
     }
 
-    const apiKey = getSecret(locals, 'RESEND_API_KEY');
-    if (!apiKey) {
-      console.error('RESEND_API_KEY is not configured.');
+    const runtimeEnv = (locals as { runtime?: { env?: { EMAIL?: EmailBinding } } }).runtime?.env;
+    const mailer = runtimeEnv?.EMAIL;
+    if (!mailer) {
+      console.error('The EMAIL send_email binding is not configured (see wrangler.jsonc).');
       return json({ success: false, message: responses.sendFailed[lang] }, 500);
     }
-    const resend = new Resend(apiKey);
 
     // The business notification stays in the business's language (the site default, French),
     // and notes which language the visitor wrote in so the reply can match it.
@@ -242,19 +258,22 @@ export const POST: APIRoute = async ({ request, locals }) => {
     // Only the business is emailed. The old confirmation email went to whatever address the
     // visitor typed, which let anyone use the form to send mail to strangers. The visitor's
     // address is used only as Reply-To, so the business can answer from its own mail client.
-    const result = await resend.emails.send({
-      from: `${siteConfig.email.from.name[businessLang]} <${siteConfig.email.from.email}>`,
-      to: [siteConfig.email.to.business, siteConfig.email.to.owner],
-      subject: singleLine(
-        `${siteConfig.email.templates.businessNotification.subject[businessLang]} - ${subjectLabel}`,
-      ),
-      html: businessEmailTemplate,
-      replyTo: singleLine(email),
-    });
-
-    if (result.error) {
-      console.error('Email sending failed:', result.error);
-      return json({ success: false, message: responses.sendFailed[lang] }, 502);
+    const recipients = [siteConfig.email.to.business, siteConfig.email.to.owner].filter(Boolean);
+    try {
+      await mailer.send({
+        from: { email: siteConfig.email.from.email, name: siteConfig.email.from.name[businessLang] },
+        to: recipients,
+        subject: singleLine(
+          `${siteConfig.email.templates.businessNotification.subject[businessLang]} - ${subjectLabel}`,
+        ),
+        html: businessEmailTemplate,
+        replyTo: singleLine(email),
+      });
+    } catch (error) {
+      const code = (error as { code?: string }).code;
+      console.error('Email sending failed:', code ?? '', error);
+      const status = code === 'E_RATE_LIMIT_EXCEEDED' || code === 'E_DAILY_LIMIT_EXCEEDED' ? 429 : 502;
+      return json({ success: false, message: responses.sendFailed[lang] }, status);
     }
 
     return json({ success: true, message: responses.success[lang] }, 200);

@@ -29,7 +29,7 @@ A modern, high-performance bilingual (French/English) construction company websi
 - **Astro 5** with Server-Side Rendering
 - **Cloudflare** full-stack integration
 - **Tailwind CSS** with custom construction industry design system
-- **Resend** for professional email handling
+- **Cloudflare Email Service** for contact form email (no third-party API key)
 - **TypeScript** for type safety
 - **Responsive design** mobile-first approach
 
@@ -52,9 +52,6 @@ npm install
 Create a `.env` file in the root directory:
 
 ```env
-# Resend API Key (for email functionality)
-RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxxx
-
 # Site Configuration
 PUBLIC_SITE_URL=https://your-domain.com
 ```
@@ -82,14 +79,13 @@ export const siteConfig = {
 
 ### 4. Set Up Email Service
 
-#### Option A: Resend (Recommended)
-1. Sign up at [resend.com](https://resend.com)
-2. Add your domain and verify DNS records
-3. Generate an API key and add it to `.env`
-4. Update email addresses in `src/config.js`
+The contact form sends through [Cloudflare Email Service](https://developers.cloudflare.com/email-service/) with the `EMAIL` binding in `wrangler.jsonc`. There is no API key.
 
-#### Option B: Alternative Email Services
-The contact form can be easily adapted for other services like SendGrid, Mailgun, or Nodemailer.
+1. In the Cloudflare dashboard, go to **Email > Email Sending** and onboard the sending domain (this template uses the subdomain `astro-template.jeffzalischi.com`). Cloudflare adds the SPF and DKIM records for you.
+2. Make the business inbox a **verified destination address** (Email > Email Routing > Destination addresses), or route `info@astro-template.jeffzalischi.com` to your real inbox with Email Routing. On the Workers Free plan, mail can only go to verified addresses, and those sends are free.
+3. Set the addresses in `src/config.js` (`email.from.email`, `email.to.business`) and the same addresses in the `send_email` allowlists in `wrangler.jsonc`.
+
+To fork this for a client site, swap the subdomain in those two files for the client's domain.
 
 ### 5. Development Commands
 
@@ -112,7 +108,6 @@ The contact form can be easily adapted for other services like SendGrid, Mailgun
 
 2. **Environment Variables**
    ```
-   RESEND_API_KEY=your_resend_api_key
    PUBLIC_SITE_URL=https://your-domain.pages.dev
    ```
 
@@ -124,7 +119,6 @@ The contact form can be easily adapted for other services like SendGrid, Mailgun
 ### Environment Variables Setup
 
 #### Required Variables
-- `RESEND_API_KEY`: Your Resend API key for email functionality
 - `PUBLIC_SITE_URL`: Your website URL for proper canonical links
 
 #### Optional Variables
@@ -198,8 +192,7 @@ All content is centralized in `src/config.js`:
 
 ### 4. Email Templates
 Customize email templates in `src/pages/api/contact.ts`:
-- User confirmation email
-- Business notification email
+- Business notification email (the form doesn't email visitors, so it can't be used to send spam)
 - Email styling and branding
 
 ## 🔌 Integrations
@@ -211,7 +204,6 @@ Customize email templates in `src/pages/api/contact.ts`:
 - **Cloudflare Workers**: Serverless backend for contact forms
 
 ### Third-Party Services
-- **Resend**: Professional email delivery with templates
 - **Google Fonts**: Fast font loading with preconnect optimization
 
 ### Optional Integrations
@@ -275,7 +267,7 @@ This template is open source and available under the MIT License.
 ### Common Issues
 
 1. **Build Errors**: Ensure all environment variables are set
-2. **Email Not Sending**: Check Resend API key and domain verification
+2. **Email Not Sending**: Check that the sending domain is onboarded in Email Service, the recipient is a verified destination address, and both match the `send_email` allowlists in `wrangler.jsonc`. Worker logs show the error code (for example `E_RECIPIENT_NOT_ALLOWED`)
 3. **Images Not Loading**: Verify Cloudflare Images is enabled
 4. **Language Switching**: Check routing configuration in `astro.config.mjs`
 

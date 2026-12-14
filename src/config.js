@@ -530,28 +530,26 @@ export const siteConfig = {
     }
   },
 
-  // Email configuration
+  // Email configuration (Cloudflare Email Service).
+  // `from` must be on a domain onboarded to Email Service. On the Workers Free plan every
+  // `to` address must be a verified destination address in your Cloudflare account.
+  // Keep wrangler.jsonc's send_email allowlists in sync with these addresses.
   email: {
     from: {
       name: {
         fr: "Plâtrage Familial Tremblay",
         en: "Tremblay Family Plastering"
       },
-      email: "noreply@contact.jeffzalischi.com"
+      email: "noreply@astro-template.jeffzalischi.com"
     },
 
     to: {
-      business: "info@contact.jeffzalischi.com",
-      owner: "pierre@contact.jeffzalischi.com"
+      business: "info@astro-template.jeffzalischi.com",
+      // Optional second recipient; leave empty to send only to `business`.
+      owner: ""
     },
 
     templates: {
-      userConfirmation: {
-        subject: {
-          fr: "Merci pour votre message - Plâtrage Familial Tremblay",
-          en: "Thank you for your message - Tremblay Family Plastering"
-        }
-      },
       businessNotification: {
         subject: {
           fr: "Nouveau message depuis le site web",

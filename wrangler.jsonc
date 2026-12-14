@@ -17,7 +17,20 @@
 	},
 	"observability": {
 		"enabled": true
-	}
+	},
+	/**
+	 * Cloudflare Email Service, used by the contact form (src/pages/api/contact.ts).
+	 * The allowlists mean this Worker can only send from the site's noreply address to the
+	 * business inbox, so the form can never be used to email anyone else.
+	 * Keep them in sync with `email` in src/config.js.
+	 */
+	"send_email": [
+		{
+			"name": "EMAIL",
+			"allowed_sender_addresses": ["noreply@astro-template.jeffzalischi.com"],
+			"allowed_destination_addresses": ["info@astro-template.jeffzalischi.com"]
+		}
+	]
 	/**
 	 * Smart Placement
 	 * Docs: https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
