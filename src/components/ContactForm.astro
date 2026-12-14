@@ -3,10 +3,20 @@ import { getLangFromUrl, useTranslations } from '../i18n/index';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+// Set PUBLIC_TURNSTILE_SITE_KEY (and TURNSTILE_SECRET_KEY on the server) to turn on Cloudflare Turnstile.
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 
 <div class="bg-white rounded-2xl shadow-lg p-8 lg:p-12">
   <form id="contact-form" class="space-y-6">
+    <input type="hidden" name="lang" value={lang} />
+
+    <!-- Honeypot: hidden from people, filled in by simple bots -->
+    <div class="hidden" aria-hidden="true">
+      <label for="website">Website</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+
     <div class="grid md:grid-cols-2 gap-6">
       <div>
         <label for="name" class="form-label">{t('contact.name')}</label>
@@ -15,6 +25,7 @@ const t = useTranslations(lang);
           id="name"
           name="name"
           required
+          maxlength="100"
           class="form-input"
           placeholder={lang === 'fr' ? 'Votre nom complet' : 'Your full name'}
         />
@@ -27,6 +38,7 @@ const t = useTranslations(lang);
           id="email"
           name="email"
           required
+          maxlength="254"
           class="form-input"
           placeholder={lang === 'fr' ? 'votre@email.com' : 'your@email.com'}
         />
@@ -40,6 +52,7 @@ const t = useTranslations(lang);
           type="tel"
           id="phone"
           name="phone"
+          maxlength="30"
           class="form-input"
           placeholder="(418) 555-0123"
         />
@@ -77,6 +90,7 @@ const t = useTranslations(lang);
         name="message"
         rows="6"
         required
+        maxlength="5000"
         class="form-textarea"
         placeholder={lang === 'fr' 
           ? 'Décrivez votre projet en détail...' 
@@ -85,10 +99,11 @@ const t = useTranslations(lang);
       ></textarea>
     </div>
 
-    <!-- Cloudflare Turnstile would go here -->
-    <div id="turnstile-container" class="flex justify-center">
-      <!-- Turnstile widget will be rendered here by JavaScript -->
-    </div>
+    {turnstileSiteKey && (
+      <div class="flex justify-center">
+        <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-language={lang}></div>
+      </div>
+    )}
 
     <div class="flex items-center">
       <input
@@ -151,7 +166,17 @@ const t = useTranslations(lang);
   </div>
 </div>
 
+{turnstileSiteKey && (
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+)}
+
 <script>
+declare global {
+  interface Window {
+    turnstile?: { reset: (widget?: string | HTMLElement) => void };
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('contact-form') as HTMLFormElement;
   const submitButton = document.getElementById('submit-button') as HTMLButtonElement;
@@ -161,13 +186,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const errorMessage = document.getElementById('error-message');
   const errorText = document.getElementById('error-text');
 
+  const isFr = document.documentElement.lang.startsWith('fr');
+
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       
       // Show loading state
       submitButton.disabled = true;
-      if (submitText) submitText.textContent = 'Sending...';
+      if (submitText) submitText.textContent = isFr ? 'Envoi en cours...' : 'Sending...';
       if (loadingIcon) {
         loadingIcon.classList.remove('hidden');
       }
@@ -183,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
           body: formData,
         });
 
-        const result = await response.json();
+        const result = (await response.json()) as { success?: boolean; message?: string };
 
         if (response.ok) {
           // Show success message
@@ -195,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           // Show error message
           if (errorMessage && errorText) {
-            errorText.textContent = result.message || 'An unexpected error occurred.';
+            errorText.textContent = result.message || (isFr ? 'Une erreur inattendue est survenue.' : 'An unexpected error occurred.');
             errorMessage.classList.remove('hidden');
             errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
@@ -203,7 +230,9 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (error) {
         // Show error message
         if (errorMessage && errorText) {
-          errorText.textContent = 'Network error. Please check your connection and try again.';
+          errorText.textContent = isFr
+            ? 'Erreur réseau. Vérifiez votre connexion et réessayez.'
+            : 'Network error. Please check your connection and try again.';
           errorMessage.classList.remove('hidden');
           errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
@@ -211,9 +240,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // Reset button state
         submitButton.disabled = false;
         if (submitText) {
-          const lang = document.documentElement.lang;
-          submitText.textContent = lang === 'fr' ? 'Envoyer le message' : 'Send Message';
+          submitText.textContent = isFr ? 'Envoyer le message' : 'Send Message';
         }
+        // A Turnstile token is single use, so get a fresh one for the next attempt.
+        window.turnstile?.reset();
         if (loadingIcon) {
           loadingIcon.classList.add('hidden');
         }

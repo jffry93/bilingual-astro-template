@@ -130,6 +130,13 @@ The contact form can be easily adapted for other services like SendGrid, Mailgun
 #### Optional Variables
 - `CLOUDFLARE_ACCOUNT_ID`: For advanced Cloudflare features
 - `CLOUDFLARE_API_TOKEN`: For programmatic deployments
+- `PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`: Turn on the Cloudflare Turnstile bot check on the contact form. Set both, or neither.
+
+#### Contact form security
+- Visitor input is HTML-escaped before it goes into the notification email, and length-limited.
+- Only the business addresses in `src/config.js` receive email. The form never emails the address a visitor types; that address is only used as Reply-To.
+- A hidden honeypot field drops simple bots, and Turnstile is enforced whenever `TURNSTILE_SECRET_KEY` is set.
+- For rate limiting, add a Cloudflare WAF rate-limiting rule on `POST /api/contact` (for example 5 requests per minute per IP).
 
 ## 📁 Project Structure
 
@@ -205,7 +212,7 @@ Customize email templates in `src/pages/api/contact.ts`:
 - **Google Fonts**: Fast font loading with preconnect optimization
 
 ### Optional Integrations
-- **Cloudflare Turnstile**: CAPTCHA-free bot protection (code ready)
+- **Cloudflare Turnstile**: CAPTCHA-free bot protection (set the two Turnstile keys to turn it on)
 - **Google Maps**: Service area visualization
 - **CRM Integration**: Connect contact forms to your CRM
 
