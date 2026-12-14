@@ -60,8 +60,8 @@ export default {
         }
       },
       fontFamily: {
-        'sans': ['Inter', 'system-ui', 'sans-serif'],
-        'display': ['Montserrat', 'system-ui', 'sans-serif'],
+        'sans': ['"Inter Variable"', 'Inter', 'system-ui', 'sans-serif'],
+        'display': ['"Montserrat Variable"', 'Montserrat', 'system-ui', 'sans-serif'],
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',
