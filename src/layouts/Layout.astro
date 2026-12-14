@@ -81,6 +81,9 @@ const reviews = siteConfig.reviews;
 
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
+
+		<!-- Without JavaScript, scroll-animated content would stay invisible -->
+		<noscript><style>.animate-on-scroll { opacity: 1; transform: none; }</style></noscript>
 		
 		<!-- Schema.org structured data -->
 		<script type="application/ld+json" set:html={JSON.stringify({
@@ -108,8 +111,9 @@ const reviews = siteConfig.reviews;
 		})} />
 	</head>
 	<body class="min-h-screen flex flex-col">
+		<a href="#main" class="skip-link">{t('a11y.skipToContent')}</a>
 		<Navigation />
-		<main class="flex-grow">
+		<main id="main" tabindex="-1" class="flex-grow focus:outline-none">
 			<slot />
 		</main>
 		<Footer />

@@ -12,10 +12,12 @@ export default {
           300: '#f0c599',
           400: '#e8a969',
           500: '#e39344',
-          600: '#d17d39',
-          700: '#b56831',
-          800: '#92552e',
-          900: '#764629',
+          // 600-900 are dark enough for text and white-on-color buttons to meet
+          // WCAG AA contrast (600 on white is 5.4:1). 400-500 are for decoration.
+          600: '#a3561f',
+          700: '#8f4b20',
+          800: '#7a3f1b',
+          900: '#653418',
           950: '#402313',
         },
         secondary: {

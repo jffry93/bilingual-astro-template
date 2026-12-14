@@ -24,14 +24,14 @@ function isActive(href: string): boolean {
 }
 ---
 
-<nav class="bg-white shadow-md sticky top-0 z-50 border-b border-primary-100">
+<nav class="bg-white shadow-md sticky top-0 z-50 border-b border-primary-100" aria-label={t('nav.label')}>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-20">
       <!-- Logo -->
       <div class="flex-shrink-0">
         <a href={getLocalizedPath('/', lang)} class="flex items-center space-x-3 group">
           <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-600 rounded-lg flex items-center justify-center shadow-construction group-hover:shadow-lg transition-all duration-300">
-            <span class="text-white font-bold text-xl">🏠</span>
+            <span class="text-white font-bold text-xl" aria-hidden="true">🏠</span>
           </div>
           <div class="hidden sm:block">
             <div class="text-xl font-display font-bold text-gray-900 maple-accent">
@@ -45,12 +45,13 @@ function isActive(href: string): boolean {
       </div>
 
       <!-- Desktop Navigation -->
-      <div class="hidden lg:block">
-        <div class="ml-10 flex items-center space-x-8">
+      <div class="hidden xl:block">
+        <div class="ml-10 flex items-center space-x-6">
           {navItems.map((item) => (
             <a
               href={getLocalizedPath(item.href, lang)}
               class={`nav-link px-3 py-2 ${isActive(item.href) ? 'active' : ''}`}
+              aria-current={isActive(item.href) ? 'page' : undefined}
             >
               {t(item.key)}
             </a>
@@ -59,25 +60,33 @@ function isActive(href: string): boolean {
       </div>
 
       <!-- Language Switcher & CTA -->
-      <div class="hidden lg:flex items-center space-x-4">
+      <div class="hidden xl:flex items-center space-x-4">
         <!-- Language Toggle -->
         <div class="flex items-center bg-gray-100 rounded-lg p-1">
           <a
             href={getLocalizedPath(currentRoute, 'fr')}
-            class={`px-3 py-1 rounded-md text-sm font-medium transition-all duration-200 ${
+            lang="fr"
+            hreflang="fr"
+            aria-label="Français"
+            aria-current={lang === 'fr' ? 'true' : undefined}
+            class={`whitespace-nowrap px-3 py-1 rounded-md text-sm font-medium transition-all duration-200 ${
               lang === 'fr' 
                 ? 'bg-white text-primary-600 shadow-sm' 
-                : 'text-gray-600 hover:text-primary-600'
+                : 'text-gray-700 hover:text-primary-600'
             }`}
           >
-            FR 🍁
+            FR <span aria-hidden="true">🍁</span>
           </a>
           <a
             href={getLocalizedPath(currentRoute, 'en')}
-            class={`px-3 py-1 rounded-md text-sm font-medium transition-all duration-200 ${
+            lang="en"
+            hreflang="en"
+            aria-label="English"
+            aria-current={lang === 'en' ? 'true' : undefined}
+            class={`whitespace-nowrap px-3 py-1 rounded-md text-sm font-medium transition-all duration-200 ${
               lang === 'en' 
                 ? 'bg-white text-primary-600 shadow-sm' 
-                : 'text-gray-600 hover:text-primary-600'
+                : 'text-gray-700 hover:text-primary-600'
             }`}
           >
             EN
@@ -87,21 +96,22 @@ function isActive(href: string): boolean {
         <!-- CTA Button -->
         <a
           href={getLocalizedPath('/contact', lang)}
-          class="btn-primary"
+          class="btn-primary whitespace-nowrap"
         >
           {t('nav.quote')}
         </a>
       </div>
 
       <!-- Mobile menu button -->
-      <div class="lg:hidden">
+      <div class="xl:hidden">
         <button
           type="button"
           class="mobile-menu-button p-2 rounded-md text-gray-600 hover:text-primary-600 hover:bg-primary-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-inset"
           aria-expanded="false"
+          aria-controls="mobile-menu"
         >
           <span class="sr-only">{t('nav.openMenu')}</span>
-          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg aria-hidden="true" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
@@ -109,7 +119,7 @@ function isActive(href: string): boolean {
     </div>
 
     <!-- Mobile Navigation Menu -->
-    <div class="mobile-menu hidden lg:hidden">
+    <div id="mobile-menu" class="mobile-menu hidden xl:hidden">
       <div class="px-2 pt-2 pb-3 space-y-1 bg-white border-t border-primary-100">
         {navItems.map((item) => (
           <a
@@ -119,6 +129,7 @@ function isActive(href: string): boolean {
                 ? 'text-primary-600 bg-primary-50'
                 : 'text-gray-700 hover:text-primary-600 hover:bg-primary-50'
             }`}
+            aria-current={isActive(item.href) ? 'page' : undefined}
           >
             {t(item.key)}
           </a>
@@ -131,20 +142,28 @@ function isActive(href: string): boolean {
             <div class="flex items-center bg-gray-100 rounded-lg p-1">
               <a
                 href={getLocalizedPath(currentRoute, 'fr')}
+            lang="fr"
+            hreflang="fr"
+            aria-label="Français"
+            aria-current={lang === 'fr' ? 'true' : undefined}
                 class={`px-2 py-1 rounded text-xs font-medium transition-all duration-200 ${
                   lang === 'fr' 
                     ? 'bg-white text-primary-600 shadow-sm' 
-                    : 'text-gray-600'
+                    : 'text-gray-700'
                 }`}
               >
-                FR 🍁
+                FR <span aria-hidden="true">🍁</span>
               </a>
               <a
                 href={getLocalizedPath(currentRoute, 'en')}
+            lang="en"
+            hreflang="en"
+            aria-label="English"
+            aria-current={lang === 'en' ? 'true' : undefined}
                 class={`px-2 py-1 rounded text-xs font-medium transition-all duration-200 ${
                   lang === 'en' 
                     ? 'bg-white text-primary-600 shadow-sm' 
-                    : 'text-gray-600'
+                    : 'text-gray-700'
                 }`}
               >
                 EN

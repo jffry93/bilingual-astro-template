@@ -11,6 +11,10 @@ const en: Record<keyof typeof fr, string> = {
   'nav.quote': 'Free Quote',
   'nav.openMenu': 'Open main menu',
   'nav.language': 'Language',
+  'nav.label': 'Main navigation',
+  'a11y.skipToContent': 'Skip to main content',
+  'contact.requiredNote': 'Fields marked with an asterisk (*) are required.',
+  'testimonials.ratingLabel': '{rating} out of 5 stars',
 
   'hero.title': siteConfig.hero.title.en,
   'hero.subtitle': siteConfig.hero.subtitle.en,

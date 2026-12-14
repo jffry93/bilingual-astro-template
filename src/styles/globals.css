@@ -38,9 +38,26 @@
     @apply text-xl md:text-2xl;
   }
   
-  /* Focus styles for accessibility */
-  *:focus {
-    @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+  /* Focus styles for accessibility: a visible outline for keyboard users only.
+     An outline (not a box-shadow ring) also shows in Windows high-contrast mode. */
+  :focus-visible {
+    outline: 2px solid theme('colors.primary.700');
+    outline-offset: 2px;
+  }
+
+  /* Respect the "reduce motion" system setting */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
   
   /* Selection styles */
@@ -96,7 +113,7 @@
   
   /* Navigation styles */
   .nav-link {
-    @apply text-gray-700 hover:text-primary-600 font-medium transition-colors duration-200 relative;
+    @apply text-gray-700 hover:text-primary-600 font-medium transition-colors duration-200 relative whitespace-nowrap;
   }
   
   .nav-link.active {
@@ -143,6 +160,18 @@
   .animate-on-scroll.visible {
     @apply opacity-100 translate-y-0;
   }
+
+  /* Never hide content from people who turned off motion */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-on-scroll {
+      @apply opacity-100 translate-y-0;
+    }
+  }
+
+  /* Skip link: hidden until it receives keyboard focus */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-white focus:text-primary-800 focus:font-semibold focus:shadow-lg;
+  }
   
   /* Maple leaf icon utility */
   .maple-accent {
@@ -151,6 +180,7 @@
   
   .maple-accent::before {
     content: '🍁';
+    content: '🍁' / ''; /* decorative: empty alt text so screen readers skip it */
     @apply absolute -top-2 -right-2 text-maple-600 text-sm opacity-60;
   }
 }

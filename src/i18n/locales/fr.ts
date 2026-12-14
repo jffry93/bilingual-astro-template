@@ -11,6 +11,10 @@ const fr = {
   'nav.quote': 'Devis gratuit',
   'nav.openMenu': 'Ouvrir le menu',
   'nav.language': 'Langue',
+  'nav.label': 'Navigation principale',
+  'a11y.skipToContent': 'Aller au contenu principal',
+  'contact.requiredNote': 'Les champs marqués d\'un astérisque (*) sont obligatoires.',
+  'testimonials.ratingLabel': '{rating} étoiles sur 5',
 
   'hero.title': siteConfig.hero.title.fr,
   'hero.subtitle': siteConfig.hero.subtitle.fr,
