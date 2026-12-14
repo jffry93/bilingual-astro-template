@@ -28,10 +28,7 @@ const currentYear = new Date().getFullYear();
         </div>
         
         <p class="text-gray-300 mb-6 max-w-md">
-          {lang === 'fr' 
-            ? `Une entreprise familiale québécoise fière de servir la communauté depuis ${siteConfig.company.founded}. Nous construisons plus que des bâtiments, nous bâtissons des relations durables.`
-            : `A Quebec family business proudly serving the community since ${siteConfig.company.founded}. We build more than buildings, we build lasting relationships.`
-          }
+          {t('footer.aQuebecFamilyBusiness', { founded: siteConfig.company.founded })}
         </p>
 
         <!-- Contact Info -->
@@ -109,7 +106,7 @@ const currentYear = new Date().getFullYear();
         <!-- Business Hours -->
         <div class="mt-6">
           <h5 class="font-medium text-white mb-2">
-            {lang === 'fr' ? 'Heures d\'ouverture' : 'Business Hours'}
+            {t('footer.businessHours')}
           </h5>
           <p class="text-xs text-gray-400">
             {siteConfig.company.hours[lang]}
@@ -122,10 +119,10 @@ const currentYear = new Date().getFullYear();
     <div class="border-t border-gray-800 pt-8 mt-12">
       <div class="text-center mb-6">
         <h4 class="font-display font-semibold text-lg mb-2">
-          {lang === 'fr' ? 'Zones de service' : 'Service Areas'}
+          {t('common.serviceAreas')}
         </h4>
         <div class="flex flex-wrap justify-center gap-2">
-          {siteConfig.company.serviceAreas[lang].map((area, index) => (
+          {siteConfig.company.serviceAreas[lang].map((area) => (
             <span class="px-3 py-1 bg-primary-900/30 text-primary-300 rounded-full text-sm">
               {area}
             </span>
@@ -191,7 +188,7 @@ const currentYear = new Date().getFullYear();
     <div class="border-t border-gray-800 pt-8 mt-8">
       <div class="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400 space-y-2 md:space-y-0">
         <div>
-          © {currentYear} {siteConfig.company.name[lang]}. {lang === 'fr' ? 'Tous droits réservés.' : 'All rights reserved.'}
+          © {currentYear} {siteConfig.company.name[lang]}. {t('footer.allRightsReserved')}
         </div>
         
         <!-- Jeffrey Z. Attribution -->

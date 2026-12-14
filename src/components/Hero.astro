@@ -13,7 +13,7 @@ const t = useTranslations(lang);
 
   <!-- Background Pattern -->
   <div class="absolute inset-0 opacity-5">
-    <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"60\" height=\"60\" viewBox=\"0 0 60 60\"><rect width=\"60\" height=\"60\" fill=\"%23ffffff\"/><path d=\"M54 60V28h-4V0H0v32h-4v28h58z\" fill=\"%23000000\" opacity=\"0.03\"/></svg>')"></div>
+    <div class="absolute inset-0" style={"background-image: url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><rect width='60' height='60' fill='%23ffffff'/><path d='M54 60V28h-4V0H0v32h-4v28h58z' fill='%23000000' opacity='0.03'/></svg>\")"}></div>
   </div>
 
   <!-- Content -->
@@ -25,7 +25,7 @@ const t = useTranslations(lang);
         <div class="inline-flex items-center px-4 py-2 bg-white/80 backdrop-blur-sm rounded-full shadow-md mb-8">
           <span class="text-2xl mr-2">🍁</span>
           <span class="text-sm font-medium text-primary-700">
-            {lang === 'fr' ? 'Fièrement québécois depuis' : 'Proudly Quebec since'} {siteConfig.company.founded}
+            {t('hero.proudlyQuebecSince')} {siteConfig.company.founded}
           </span>
         </div>
 
@@ -77,19 +77,19 @@ const t = useTranslations(lang);
           <div class="text-center">
             <div class="text-3xl font-bold text-primary-600">{siteConfig.company.experience}</div>
             <div class="text-sm text-gray-600 font-medium">
-              {lang === 'fr' ? 'Années d\'expérience' : 'Years Experience'}
+              {t('stats.yearsExperience')}
             </div>
           </div>
           <div class="text-center">
             <div class="text-3xl font-bold text-primary-600">500+</div>
             <div class="text-sm text-gray-600 font-medium">
-              {lang === 'fr' ? 'Projets réalisés' : 'Projects Completed'}
+              {t('stats.projectsCompleted')}
             </div>
           </div>
           <div class="text-center">
             <div class="text-3xl font-bold text-primary-600">100%</div>
             <div class="text-sm text-gray-600 font-medium">
-              {lang === 'fr' ? 'Clients satisfaits' : 'Happy Clients'}
+              {t('stats.happyClients')}
             </div>
           </div>
         </div>
@@ -105,10 +105,10 @@ const t = useTranslations(lang);
               <div class="text-center text-white">
                 <div class="text-6xl mb-4">🎨</div>
                 <p class="text-lg font-medium opacity-90">
-                  {lang === 'fr' ? 'Projet de plâtrage' : 'Plastering Project Photo'}
+                  {t('hero.plasteringProjectPhoto')}
                 </p>
                 <p class="text-sm opacity-75">
-                  {lang === 'fr' ? 'À remplacer par une vraie photo' : 'Replace with actual photo'}
+                  {t('hero.replaceWithActualPhoto')}
                 </p>
               </div>
             </div>
@@ -117,16 +117,16 @@ const t = useTranslations(lang);
             <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-2 rounded-full shadow-md">
               <div class="flex items-center text-sm font-medium text-gray-700">
                 <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
-                {lang === 'fr' ? 'En cours' : 'In Progress'}
+                {t('hero.inProgress')}
               </div>
             </div>
 
             <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-3 rounded-xl shadow-md">
               <div class="text-xs text-gray-500 mb-1">
-                {lang === 'fr' ? 'Projet récent' : 'Recent Project'}
+                {t('hero.recentProject')}
               </div>
               <div class="font-semibold text-gray-900">
-                {lang === 'fr' ? 'Plâtre vénitien' : 'Venetian Plaster'}
+                {t('hero.venetianPlaster')}
               </div>
               <div class="text-sm text-primary-600">Sainte-Foy, QC</div>
             </div>

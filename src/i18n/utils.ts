@@ -1,17 +1,17 @@
-import { ui, defaultLang } from './index';
+import { defaultLang, isLang, locales, type Lang } from './index';
 
+/** Path without the language prefix, e.g. `/en/about` -> `about`, `/about` -> `/about`. */
 export function getRouteFromUrl(url: URL): string {
   const pathname = url.pathname;
   const parts = pathname.split('/');
-  const maybeLang = parts[1];
-  
-  if (maybeLang in ui) {
+
+  if (isLang(parts[1])) {
     return parts.slice(2).join('/') || '/';
   }
   return pathname;
 }
 
-export function getLocalizedPath(path: string, locale: string): string {
+export function getLocalizedPath(path: string, locale: Lang): string {
   if (locale === defaultLang) {
     return path === '/' ? '/' : `/${path.replace(/^\//, '')}`;
   }
@@ -19,21 +19,20 @@ export function getLocalizedPath(path: string, locale: string): string {
 }
 
 export function getAlternateLinks(path: string) {
-  return Object.keys(ui).map(lang => ({
+  return locales.map((lang) => ({
     lang,
-    href: getLocalizedPath(path, lang)
+    href: getLocalizedPath(path, lang),
   }));
 }
 
-export function getStaticPaths() {
-  const routes = ['', 'portfolio', 'services', 'about', 'contact', 'quote'];
-  
-  return routes.flatMap(route => 
-    Object.keys(ui).map(lang => ({
-      params: { 
-        lang: lang === defaultLang ? undefined : lang,
-        ...(route && { path: route })
-      }
-    }))
-  );
+/**
+ * getStaticPaths for pages under `src/pages/[...lang]/`. Each page file is
+ * written once and built for every locale: French (default) at `/`, others
+ * under `/<lang>/`.
+ */
+export function getLangStaticPaths() {
+  return locales.map((lang) => ({
+    params: { lang: lang === defaultLang ? undefined : lang },
+    props: { lang },
+  }));
 }

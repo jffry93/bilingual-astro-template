@@ -151,13 +151,13 @@ src/
 ├── layouts/
 │   └── Layout.astro    # Main layout with SEO and meta tags
 ├── pages/
-│   ├── index.astro     # French homepage (/)
-│   ├── en/             # English pages (/en/*)
+│   ├── [...lang]/      # Each page written once, built as / (French) and /en/ (English)
 │   └── api/            # API endpoints
 │       └── contact.ts  # Contact form handler
 ├── i18n/               # Internationalization
-│   ├── index.ts        # Translation keys and utilities
-│   └── utils.ts        # Routing and path utilities
+│   ├── locales/        # UI strings: fr.ts (source of keys) and en.ts
+│   ├── index.ts        # Languages, t() helper
+│   └── utils.ts        # Routing, path utilities, getLangStaticPaths
 ├── styles/
 │   └── globals.css     # Global styles and Tailwind customization
 └── config.js           # Site configuration (EDIT THIS!)
@@ -188,10 +188,13 @@ All content is centralized in `src/config.js`:
 - SEO metadata and keywords
 
 ### 3. Adding New Pages
-1. Create the page in `src/pages/` for French
-2. Create the English version in `src/pages/en/`
+1. Create the page once in `src/pages/[...lang]/` (copy an existing one). Its
+   `getStaticPaths = getLangStaticPaths` builds it at `/page` (French) and
+   `/en/page` (English), and passes `lang` as a prop.
+2. Use `t('key')` for every visible string. Add the key to
+   `src/i18n/locales/fr.ts`, then to `src/i18n/locales/en.ts`. `npx astro check`
+   fails if a key is missing from `en.ts`.
 3. Add navigation links in `src/components/Navigation.astro`
-4. Update translations in `src/i18n/index.ts`
 
 ### 4. Email Templates
 Customize email templates in `src/pages/api/contact.ts`:

@@ -1,16 +1,22 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getLangFromUrl, useTranslations } from '../../i18n/index';
-import { getLocalizedPath } from '../../i18n/utils';
+import { useTranslations, type Lang } from '../../i18n/index';
+import { getLangStaticPaths, getLocalizedPath } from '../../i18n/utils';
 import { siteConfig } from '../../config.js';
 
-const lang = getLangFromUrl(Astro.url);
+export const getStaticPaths = getLangStaticPaths;
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
 <Layout
   title={t('services.title')}
-  description={lang === 'fr' ? 'Services complets de plâtrage intérieur et extérieur. Plâtre vénitien, stucco, restauration patrimoniale et plus.' : 'Complete interior and exterior plastering services. Venetian plaster, stucco, heritage restoration and more.'}
+  description={t('meta.services.description')}
 >
   <section class="section bg-construction">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,13 +59,13 @@ const t = useTranslations(lang);
                   href={getLocalizedPath('/contact', lang)}
                   class="btn-primary flex-1 text-center"
                 >
-                  {lang === 'fr' ? 'Demander un devis' : 'Get a quote'}
+                  {t('services.getAQuote')}
                 </a>
                 <a
                   href={getLocalizedPath('/portfolio', lang)}
                   class="btn-outline flex-1 text-center"
                 >
-                  {lang === 'fr' ? 'Voir nos projets' : 'View projects'}
+                  {t('services.viewProjects')}
                 </a>
               </div>
             </div>
@@ -71,18 +77,15 @@ const t = useTranslations(lang);
       <div class="mt-24 bg-white rounded-2xl p-8 lg:p-12 shadow-lg animate-on-scroll">
         <div class="text-center mb-12">
           <h2 class="text-3xl font-display font-bold text-gray-900 mb-4">
-            {lang === 'fr' ? 'Comment nous procédons' : 'How we work'}
+            {t('services.howWeWork')}
           </h2>
           <p class="text-xl text-gray-600">
-            {lang === 'fr'
-              ? 'Un processus éprouvé pour garantir la réussite de votre projet'
-              : 'A proven process to ensure your project success'
-            }
+            {t('services.aProvenProcessTo')}
           </p>
         </div>
 
         <div class="grid md:grid-cols-5 gap-8">
-          {siteConfig.process.map((step, index) => (
+          {siteConfig.process.map((step) => (
             <div class="text-center">
               <div class="w-16 h-16 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4">
                 {step.step}
@@ -103,23 +106,17 @@ const t = useTranslations(lang);
       <div class="mt-24 text-center animate-on-scroll">
         <div class="bg-gradient-to-r from-primary-600 to-secondary-600 rounded-2xl p-12 text-white">
           <h2 class="text-3xl font-display font-bold mb-4">
-            {lang === 'fr'
-              ? 'Prêt à commencer votre projet?'
-              : 'Ready to start your project?'
-            }
+            {t('services.readyToStartYour')}
           </h2>
           <p class="text-xl mb-8 text-white/90">
-            {lang === 'fr'
-              ? 'Contactez-nous pour une consultation gratuite et un devis personnalisé.'
-              : 'Contact us for a free consultation and personalized quote.'
-            }
+            {t('services.contactUsForA')}
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href={getLocalizedPath('/contact', lang)}
               class="bg-white text-primary-700 hover:bg-gray-50 font-semibold px-8 py-4 rounded-lg text-lg transition-colors"
             >
-              {lang === 'fr' ? 'Obtenir un devis gratuit' : 'Get free quote'}
+              {t('services.getFreeQuote')}
             </a>
             <a
               href={`tel:${siteConfig.company.contact.phone}`}

@@ -488,6 +488,7 @@ export const siteConfig = {
   // reviews: publishing invented ratings breaks Google's structured data
   // policies and can get the site a manual action.
   // Example: { rating: 4.8, count: 42, source: "Google", url: "https://g.page/r/..." }
+  /** @type {{ rating: number, count: number, url: string, source?: string } | null} */
   reviews: null,
 
   // Extra headline numbers shown under the testimonials, after the years of

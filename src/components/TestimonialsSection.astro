@@ -7,11 +7,8 @@ const t = useTranslations(lang);
 
 const reviews = siteConfig.reviews;
 const stats = [
-  {
-    value: siteConfig.company.experience,
-    label: { fr: "Années d'expérience", en: 'Years Experience' },
-  },
-  ...siteConfig.stats,
+  { value: siteConfig.company.experience, label: t('stats.yearsExperience') },
+  ...siteConfig.stats.map((stat) => ({ value: stat.value, label: stat.label[lang] })),
 ];
 ---
 
@@ -19,13 +16,10 @@ const stats = [
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="section-header animate-on-scroll">
       <h2 class="section-title">
-        {lang === 'fr' ? 'Ce que disent nos clients' : 'What our clients say'}
+        {t('testimonials.whatOurClientsSay')}
       </h2>
       <p class="section-subtitle">
-        {lang === 'fr' 
-          ? 'La satisfaction de nos clients est notre plus grande fierté'
-          : 'Our clients\' satisfaction is our greatest pride'
-        }
+        {t('testimonials.ourClientsSatisfactionIs')}
       </p>
     </div>
 
@@ -34,8 +28,8 @@ const stats = [
         <div class="bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 animate-on-scroll" style={`animation-delay: ${index * 0.1}s`}>
           <!-- Stars -->
           <div class="flex space-x-1 mb-6">
-            {[...Array(testimonial.rating)].map((_, i) => (
-              <svg key={i} class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
+            {[...Array(testimonial.rating)].map(() => (
+              <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
               </svg>
             ))}
@@ -65,7 +59,7 @@ const stats = [
           {testimonial.project && (
             <div class="mt-4 pt-4 border-t border-gray-100">
               <div class="text-xs text-primary-600 font-medium">
-                {lang === 'fr' ? 'Projet:' : 'Project:'} {testimonial.project}
+                {t('testimonials.project')} {testimonial.project}
               </div>
             </div>
           )}
@@ -80,7 +74,7 @@ const stats = [
           <div>
             <div class="text-3xl lg:text-4xl font-bold text-primary-600 mb-2">{stat.value}</div>
             <div class="text-sm text-gray-600 font-medium">
-              {stat.label[lang]}
+              {stat.label}
             </div>
           </div>
         ))}
@@ -102,9 +96,8 @@ const stats = [
           <div class="text-left">
             <div class="font-semibold text-gray-900">{reviews.rating}/5</div>
             <div class="text-sm text-gray-500">
-              {lang === 'fr'
-                ? `${reviews.count} avis${reviews.source ? ` sur ${reviews.source}` : ''}`
-                : `${reviews.count} reviews${reviews.source ? ` on ${reviews.source}` : ''}`}
+              {t('testimonials.reviewCount', { count: reviews.count })}
+              {reviews.source && t('testimonials.reviewSource', { source: reviews.source })}
             </div>
           </div>
         </a>

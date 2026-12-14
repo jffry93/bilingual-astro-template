@@ -74,7 +74,7 @@ const featuredProjects = siteConfig.portfolio.slice(0, 3);
               ))}
               {project.features[lang].length > 2 && (
                 <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">
-                  +{project.features[lang].length - 2} {lang === 'fr' ? 'autres' : 'more'}
+                  +{project.features[lang].length - 2} {t('portfolioPreview.more')}
                 </span>
               )}
             </div>
@@ -88,7 +88,7 @@ const featuredProjects = siteConfig.portfolio.slice(0, 3);
                 href={getLocalizedPath(`/portfolio/${project.id}`, lang)}
                 class="text-primary-600 hover:text-primary-700 font-medium text-sm flex items-center group-hover:underline transition-colors"
               >
-                {lang === 'fr' ? 'Voir le projet' : 'View project'}
+                {t('portfolioPreview.viewProject')}
                 <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                 </svg>
@@ -104,7 +104,7 @@ const featuredProjects = siteConfig.portfolio.slice(0, 3);
         href={getLocalizedPath('/portfolio', lang)}
         class="btn-primary text-lg px-8 py-4"
       >
-        {lang === 'fr' ? 'Voir tous nos projets' : 'View All Projects'}
+        {t('portfolioPreview.viewAllProjects')}
         <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
         </svg>

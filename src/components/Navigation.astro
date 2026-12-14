@@ -1,11 +1,12 @@
 ---
 import { getLangFromUrl, useTranslations } from '../i18n/index';
-import { getLocalizedPath } from '../i18n/utils';
+import { getLocalizedPath, getRouteFromUrl } from '../i18n/utils';
 import { siteConfig } from '../config.js';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const currentPath = Astro.url.pathname;
+const currentRoute = getRouteFromUrl(Astro.url);
 
 const navItems = [
   { key: 'nav.home', href: '/' },
@@ -13,7 +14,7 @@ const navItems = [
   { key: 'nav.portfolio', href: '/portfolio' },
   { key: 'nav.about', href: '/about' },
   { key: 'nav.contact', href: '/contact' },
-];
+] as const;
 
 function isActive(href: string): boolean {
   if (href === '/') {
@@ -62,7 +63,7 @@ function isActive(href: string): boolean {
         <!-- Language Toggle -->
         <div class="flex items-center bg-gray-100 rounded-lg p-1">
           <a
-            href={getLocalizedPath(Astro.url.pathname.replace('/en', '').replace('/fr', '') || '/', 'fr')}
+            href={getLocalizedPath(currentRoute, 'fr')}
             class={`px-3 py-1 rounded-md text-sm font-medium transition-all duration-200 ${
               lang === 'fr' 
                 ? 'bg-white text-primary-600 shadow-sm' 
@@ -72,7 +73,7 @@ function isActive(href: string): boolean {
             FR 🍁
           </a>
           <a
-            href={getLocalizedPath(Astro.url.pathname.replace('/en', '').replace('/fr', '') || '/', 'en')}
+            href={getLocalizedPath(currentRoute, 'en')}
             class={`px-3 py-1 rounded-md text-sm font-medium transition-all duration-200 ${
               lang === 'en' 
                 ? 'bg-white text-primary-600 shadow-sm' 
@@ -129,7 +130,7 @@ function isActive(href: string): boolean {
             <span class="text-sm font-medium text-gray-700">Langue / Language:</span>
             <div class="flex items-center bg-gray-100 rounded-lg p-1">
               <a
-                href={getLocalizedPath(Astro.url.pathname.replace('/en', '').replace('/fr', '') || '/', 'fr')}
+                href={getLocalizedPath(currentRoute, 'fr')}
                 class={`px-2 py-1 rounded text-xs font-medium transition-all duration-200 ${
                   lang === 'fr' 
                     ? 'bg-white text-primary-600 shadow-sm' 
@@ -139,7 +140,7 @@ function isActive(href: string): boolean {
                 FR 🍁
               </a>
               <a
-                href={getLocalizedPath(Astro.url.pathname.replace('/en', '').replace('/fr', '') || '/', 'en')}
+                href={getLocalizedPath(currentRoute, 'en')}
                 class={`px-2 py-1 rounded text-xs font-medium transition-all duration-200 ${
                   lang === 'en' 
                     ? 'bg-white text-primary-600 shadow-sm' 

@@ -6,6 +6,9 @@ import PortfolioPreview from '../../components/PortfolioPreview.astro';
 import ProcessSection from '../../components/ProcessSection.astro';
 import TestimonialsSection from '../../components/TestimonialsSection.astro';
 import CallToAction from '../../components/CallToAction.astro';
+import { getLangStaticPaths } from '../../i18n/utils';
+
+export const getStaticPaths = getLangStaticPaths;
 ---
 
 <Layout>

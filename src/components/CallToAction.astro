@@ -10,7 +10,7 @@ const t = useTranslations(lang);
 <section class="section bg-gradient-to-br from-primary-600 via-primary-700 to-secondary-700 text-white relative overflow-hidden">
   <!-- Background pattern -->
   <div class="absolute inset-0 opacity-10">
-    <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"60\" height=\"60\" viewBox=\"0 0 60 60\"><rect width=\"60\" height=\"60\" fill=\"%23ffffff\"/><path d=\"M36 18.01L36 0h12v18.01h12V60H36V42H24v18H12V18.01h12V0h12v18.01z\" fill=\"%23ffffff\" opacity=\"0.1\"/></svg>')"></div>
+    <div class="absolute inset-0" style={"background-image: url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><rect width='60' height='60' fill='%23ffffff'/><path d='M36 18.01L36 0h12v18.01h12V60H36V42H24v18H12V18.01h12V0h12v18.01z' fill='%23ffffff' opacity='0.1'/></svg>\")"}></div>
   </div>
 
   <!-- Floating elements -->
@@ -24,25 +24,16 @@ const t = useTranslations(lang);
       <div class="inline-flex items-center px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full mb-8">
         <span class="text-2xl mr-2">🍁</span>
         <span class="text-sm font-medium">
-          {lang === 'fr' 
-            ? 'Entreprise familiale québécoise depuis ' + siteConfig.company.founded
-            : 'Quebec family business since ' + siteConfig.company.founded
-          }
+          {t('cta.familyBusinessSince', { founded: siteConfig.company.founded })}
         </span>
       </div>
 
       <h2 class="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6">
-        {lang === 'fr' 
-          ? 'Prêt à concrétiser votre projet?'
-          : 'Ready to bring your project to life?'
-        }
+        {t('cta.readyToBringYour')}
       </h2>
       
       <p class="text-xl text-white/90 mb-12 max-w-3xl mx-auto leading-relaxed">
-        {lang === 'fr' 
-          ? 'Contactez-nous dès aujourd\'hui pour une consultation gratuite et découvrez pourquoi tant de familles québécoises nous font confiance depuis plus de 25 ans.'
-          : 'Contact us today for a free consultation and discover why so many Quebec families have trusted us for over 25 years.'
-        }
+        {t('cta.contactUsTodayFor')}
       </p>
 
       <!-- CTA Buttons -->
@@ -77,7 +68,7 @@ const t = useTranslations(lang);
             </svg>
           </div>
           <h3 class="font-semibold mb-2">
-            {lang === 'fr' ? 'Appelez-nous' : 'Call Us'}
+            {t('cta.callUs')}
           </h3>
           <p class="text-white/80 text-sm">
             {siteConfig.company.contact.phone}
@@ -91,7 +82,7 @@ const t = useTranslations(lang);
             </svg>
           </div>
           <h3 class="font-semibold mb-2">
-            {lang === 'fr' ? 'Écrivez-nous' : 'Email Us'}
+            {t('cta.emailUs')}
           </h3>
           <p class="text-white/80 text-sm">
             {siteConfig.company.contact.email}
@@ -106,7 +97,7 @@ const t = useTranslations(lang);
             </svg>
           </div>
           <h3 class="font-semibold mb-2">
-            {lang === 'fr' ? 'Visitez-nous' : 'Visit Us'}
+            {t('cta.visitUs')}
           </h3>
           <p class="text-white/80 text-sm">
             {siteConfig.company.serviceAreas[lang].join(', ')}
@@ -117,10 +108,7 @@ const t = useTranslations(lang);
       <!-- Final message -->
       <div class="mt-16 p-8 bg-white/10 backdrop-blur-sm rounded-2xl max-w-2xl mx-auto animate-on-scroll">
         <p class="text-white/90 italic">
-          "{lang === 'fr' 
-            ? 'Nous ne construisons pas seulement des bâtiments, nous bâtissons des relations durables avec nos clients.'
-            : 'We don\'t just build structures, we build lasting relationships with our clients.'
-          }"
+          "{t('cta.relationshipsQuote')}"
         </p>
         <p class="text-white/70 text-sm mt-2">
           - {siteConfig.company.owner[lang]}

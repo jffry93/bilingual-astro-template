@@ -1,16 +1,23 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import ContactForm from '../components/ContactForm.astro';
-import { getLangFromUrl, useTranslations } from '../i18n/index';
-import { siteConfig } from '../config.js';
+import Layout from '../../layouts/Layout.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { useTranslations, type Lang } from '../../i18n/index';
+import { getLangStaticPaths } from '../../i18n/utils';
+import { siteConfig } from '../../config.js';
 
-const lang = getLangFromUrl(Astro.url);
+export const getStaticPaths = getLangStaticPaths;
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
 <Layout
   title={t('contact.title')}
-  description={lang === 'fr' ? 'Contactez notre équipe pour discuter de votre projet de construction. Devis gratuit et consultation sans engagement.' : 'Contact our team to discuss your construction project. Free quotes and no-obligation consultation.'}
+  description={t('meta.contact.description')}
 >
   <section class="section bg-construction">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -26,7 +33,7 @@ const t = useTranslations(lang);
         <div class="animate-on-scroll">
           <div class="bg-white rounded-2xl shadow-lg p-8 lg:p-12">
             <h2 class="text-2xl font-display font-bold text-gray-900 mb-8">
-              {lang === 'fr' ? 'Informations de contact' : 'Contact Information'}
+              {t('contact.contactInformation')}
             </h2>
             
             <div class="space-y-6">
@@ -38,7 +45,7 @@ const t = useTranslations(lang);
                 </div>
                 <div>
                   <h3 class="font-semibold text-gray-900 mb-1">
-                    {lang === 'fr' ? 'Téléphone' : 'Phone'}
+                    {t('contact.info.phone')}
                   </h3>
                   <a href={`tel:${siteConfig.company.contact.phone}`} class="text-primary-600 hover:text-primary-700 transition-colors">
                     {siteConfig.company.contact.phone}
@@ -57,13 +64,13 @@ const t = useTranslations(lang);
                 </div>
                 <div>
                   <h3 class="font-semibold text-gray-900 mb-1">
-                    {lang === 'fr' ? 'Courriel' : 'Email'}
+                    {t('contact.info.email')}
                   </h3>
                   <a href={`mailto:${siteConfig.company.contact.email}`} class="text-primary-600 hover:text-primary-700 transition-colors">
                     {siteConfig.company.contact.email}
                   </a>
                   <p class="text-sm text-gray-500 mt-1">
-                    {lang === 'fr' ? 'Réponse sous 24h' : 'Response within 24h'}
+                    {t('contact.responseWithin24h')}
                   </p>
                 </div>
               </div>
@@ -77,7 +84,7 @@ const t = useTranslations(lang);
                 </div>
                 <div>
                   <h3 class="font-semibold text-gray-900 mb-1">
-                    {lang === 'fr' ? 'Zones de service' : 'Service Areas'}
+                    {t('common.serviceAreas')}
                   </h3>
                   <div class="text-gray-600">
                     {siteConfig.company.serviceAreas[lang].join(', ')}
@@ -89,7 +96,7 @@ const t = useTranslations(lang);
             <!-- Trust Indicators -->
             <div class="mt-12 pt-8 border-t border-gray-100">
               <h3 class="font-semibold text-gray-900 mb-4">
-                {lang === 'fr' ? 'Certifications' : 'Certifications'}
+                {t('contact.certifications')}
               </h3>
               <div class="space-y-2">
                 {siteConfig.certifications.map((cert) => (

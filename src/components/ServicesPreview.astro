@@ -46,7 +46,7 @@ const t = useTranslations(lang);
             href={getLocalizedPath(`/services#${service.id}`, lang)}
             class="text-primary-600 hover:text-primary-700 font-medium text-sm flex items-center justify-center group-hover:underline transition-colors"
           >
-            {lang === 'fr' ? 'En savoir plus' : 'Learn more'}
+            {t('servicesPreview.learnMore')}
             <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
             </svg>
@@ -60,7 +60,7 @@ const t = useTranslations(lang);
         href={getLocalizedPath('/services', lang)}
         class="btn-primary text-lg px-8 py-4"
       >
-        {lang === 'fr' ? 'Voir tous nos services' : 'View All Services'}
+        {t('servicesPreview.viewAllServices')}
         <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
         </svg>
