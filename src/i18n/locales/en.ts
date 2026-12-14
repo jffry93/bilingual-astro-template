@@ -181,6 +181,13 @@ const en: Record<keyof typeof fr, string> = {
   'footer.businessHours': 'Business Hours',
   'footer.allRightsReserved': 'All rights reserved.',
 
+  'notFound.title': 'Page not found',
+  'notFound.heading': 'Oops! This page doesn\'t exist.',
+  'notFound.text': 'The page you are looking for may have been moved or deleted, or the address may contain a typo.',
+  'notFound.home': 'Back to home',
+  'notFound.contact': 'Contact us',
+  'notFound.popular': 'Popular pages',
+
   'privacy.title': 'Privacy Policy',
   'privacy.lastUpdated': 'Last updated: {date}',
   'privacy.intro': '{company} respects your privacy. This policy explains what personal information we collect through this website, why we collect it, how we protect it and what your rights are, in accordance with Quebec\'s Act respecting the protection of personal information in the private sector (Law 25).',

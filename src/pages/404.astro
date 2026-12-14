@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/index';
+import { getLocalizedPath } from '../i18n/utils';
+
+// Rendered on the Worker for each missing URL, so the page can answer in the
+// visitor's language: /en/anything gets English, every other path gets French.
+// A prerendered 404 would be built once, in one language only.
+export const prerender = false;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const links = [
+  { key: 'nav.services', href: '/services' },
+  { key: 'nav.portfolio', href: '/portfolio' },
+  { key: 'nav.about', href: '/about' },
+  { key: 'nav.contact', href: '/contact' },
+] as const;
+---
+
+<Layout title={t('notFound.title')} description={t('notFound.text')} noindex>
+  <section class="section bg-construction">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-7xl font-display font-bold text-primary-700" aria-hidden="true">404</p>
+      <h1 class="section-title mt-4">{t('notFound.heading')}</h1>
+      <p class="section-subtitle">{t('notFound.text')}</p>
+
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href={getLocalizedPath('/', lang)} class="btn-primary">{t('notFound.home')}</a>
+        <a href={getLocalizedPath('/contact', lang)} class="btn-outline">{t('notFound.contact')}</a>
+      </div>
+
+      <nav class="mt-12" aria-labelledby="not-found-links">
+        <h2 id="not-found-links" class="text-lg font-semibold text-gray-900 mb-4">{t('notFound.popular')}</h2>
+        <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+          {links.map((link) => (
+            <li>
+              <a href={getLocalizedPath(link.href, lang)} class="text-primary-700 underline hover:text-primary-800">
+                {t(link.key)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+</Layout>

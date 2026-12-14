@@ -183,6 +183,14 @@ const fr = {
   'footer.businessHours': 'Heures d\'ouverture',
   'footer.allRightsReserved': 'Tous droits réservés.',
 
+  // 404 page
+  'notFound.title': 'Page introuvable',
+  'notFound.heading': 'Oups! Cette page n\'existe pas.',
+  'notFound.text': 'La page que vous cherchez a peut-être été déplacée ou supprimée, ou l\'adresse contient une erreur.',
+  'notFound.home': 'Retour à l\'accueil',
+  'notFound.contact': 'Nous joindre',
+  'notFound.popular': 'Pages populaires',
+
   // Privacy policy page (Quebec Law 25). Names and numbers come from siteConfig.privacy.
   'privacy.title': 'Politique de confidentialité',
   'privacy.lastUpdated': 'Dernière mise à jour : {date}',
