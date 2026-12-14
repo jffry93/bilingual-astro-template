@@ -2,6 +2,9 @@ import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
 import { siteConfig } from '../../config.js';
 
+// Runs on demand on the Worker; every other route is prerendered at build time.
+export const prerender = false;
+
 // Initialize Resend with API key from environment variables
 const resend = new Resend(import.meta.env.RESEND_API_KEY);
 

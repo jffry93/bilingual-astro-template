@@ -38,5 +38,7 @@ export default defineConfig({
     imageService: "cloudflare"
   }),
 
-  output: 'server'
+  // Pages are prerendered to static HTML at build time. Only routes that opt
+  // out with `export const prerender = false` (the contact API) run on the Worker.
+  output: 'static'
 });
