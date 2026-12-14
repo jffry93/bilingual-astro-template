@@ -1,0 +1,93 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { useTranslations, type Lang, type TranslationKey } from '../../i18n/index';
+import { getLangStaticPaths } from '../../i18n/utils';
+import { siteConfig } from '../../config.js';
+
+export const getStaticPaths = getLangStaticPaths;
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const { officer, retentionMonths, lastUpdated } = siteConfig.privacy;
+
+const updatedOn = new Date(`${lastUpdated}T12:00:00Z`).toLocaleDateString(`${lang}-CA`, {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+
+// Simple sections: a heading followed by one or more paragraphs.
+const sections: { heading: TranslationKey; paragraphs: TranslationKey[]; list?: TranslationKey[] }[] = [
+  {
+    heading: 'privacy.collected.heading',
+    paragraphs: [],
+    list: ['privacy.collected.form', 'privacy.collected.technical', 'privacy.collected.none'],
+  },
+  {
+    heading: 'privacy.purposes.heading',
+    paragraphs: ['privacy.purposes.consent'],
+    list: ['privacy.purposes.reply', 'privacy.purposes.security'],
+  },
+  { heading: 'privacy.sharing.heading', paragraphs: ['privacy.sharing.text', 'privacy.sharing.providers'] },
+  { heading: 'privacy.cookies.heading', paragraphs: ['privacy.cookies.text'] },
+  { heading: 'privacy.security.heading', paragraphs: ['privacy.security.text'] },
+];
+---
+
+<Layout title={t('privacy.title')} description={t('meta.privacy.description')}>
+  <section class="section bg-white">
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-lg prose-gray prose-headings:font-display prose-a:text-primary-700">
+      <h1 class="!mb-2">{t('privacy.title')}</h1>
+      <p class="text-sm text-gray-600 !mt-0">{t('privacy.lastUpdated', { date: updatedOn })}</p>
+
+      <p>{t('privacy.intro', { company: siteConfig.company.name[lang] })}</p>
+
+      <h2 id="officer">{t('privacy.officer.heading')}</h2>
+      <p>{t('privacy.officer.text')}</p>
+      <address class="not-italic">
+        <strong>{officer.name}</strong>, {officer.title[lang]}<br />
+        {siteConfig.company.name[lang]}<br />
+        {siteConfig.company.contact.address[lang]}<br />
+        {t('privacy.officer.email')} <a href={`mailto:${officer.email}`}>{officer.email}</a><br />
+        {t('privacy.officer.phone')} <a href={`tel:${officer.phone.replace(/[^\d+]/g, '')}`}>{officer.phone}</a>
+      </address>
+
+      {sections.map((section) => (
+        <>
+          <h2>{t(section.heading)}</h2>
+          {section.list && (
+            <ul>
+              {section.list.map((item) => <li>{t(item)}</li>)}
+            </ul>
+          )}
+          {section.paragraphs.map((paragraph) => <p>{t(paragraph)}</p>)}
+        </>
+      ))}
+
+      <h2>{t('privacy.retention.heading')}</h2>
+      <p>{t('privacy.retention.text', { months: retentionMonths })}</p>
+
+      <h2 id="rights">{t('privacy.rights.heading')}</h2>
+      <p>{t('privacy.rights.intro')}</p>
+      <ul>
+        <li>{t('privacy.rights.access')}</li>
+        <li>{t('privacy.rights.correct')}</li>
+        <li>{t('privacy.rights.withdraw')}</li>
+        <li>{t('privacy.rights.deindex')}</li>
+      </ul>
+      <p>{t('privacy.rights.howTo')}</p>
+      <p>
+        {t('privacy.rights.complaint')}{' '}
+        <a href="https://www.cai.gouv.qc.ca/" rel="noopener noreferrer" target="_blank">{t('privacy.rights.cai')}</a>.
+      </p>
+
+      <h2>{t('privacy.changes.heading')}</h2>
+      <p>{t('privacy.changes.text')}</p>
+    </article>
+  </section>
+</Layout>

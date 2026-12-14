@@ -189,6 +189,9 @@ const currentYear = new Date().getFullYear();
       <div class="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400 space-y-2 md:space-y-0">
         <div>
           © {currentYear} {siteConfig.company.name[lang]}. {t('footer.allRightsReserved')}
+          <a href={getLocalizedPath('/privacy', lang)} class="ml-2 underline hover:text-primary-400 transition-colors">
+            {t('footer.privacy')}
+          </a>
         </div>
         
         <!-- Jeffrey Z. Attribution -->

@@ -1,5 +1,6 @@
 ---
 import { getLangFromUrl, useTranslations } from '../i18n/index';
+import { getLocalizedPath } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -107,6 +108,9 @@ const subjects = ['quote', 'consultation', 'renovation', 'construction', 'other'
       />
       <label for="privacy" class="ml-2 text-sm text-gray-700">
         {t('contact.consent')}
+        <a href={getLocalizedPath('/privacy', lang)} class="text-primary-700 underline hover:text-primary-800">
+          {t('contact.privacyLink')}
+        </a>
       </label>
     </div>
 

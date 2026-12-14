@@ -530,6 +530,28 @@ export const siteConfig = {
     }
   },
 
+  // Privacy policy page (/privacy), required in Quebec by Law 25. The policy text is in
+  // the locale files (privacy.* keys). SAMPLE CONTENT: review it with the client before
+  // launch, and update it if the site adds analytics, ads or new third-party services.
+  privacy: {
+    // Person in charge of the protection of personal information. Under Law 25 this is
+    // the person with the highest authority in the business, unless they delegate it in
+    // writing. Their title and contact details must be published on the website.
+    officer: {
+      name: "Pierre Tremblay",
+      title: {
+        fr: "Président",
+        en: "President"
+      },
+      email: "info@platragetremblay.com",
+      phone: "(418) 555-0123"
+    },
+    // How long contact form messages are kept before they are destroyed.
+    retentionMonths: 24,
+    // Date shown as "last updated" on the policy (YYYY-MM-DD).
+    lastUpdated: "2026-12-14"
+  },
+
   // Email configuration (Cloudflare Email Service).
   // `from` must be on a domain onboarded to Email Service. On the Workers Free plan every
   // `to` address must be a verified destination address in your Cloudflare account.
