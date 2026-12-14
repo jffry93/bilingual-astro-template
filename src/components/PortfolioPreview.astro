@@ -22,9 +22,9 @@ const featuredProjects = siteConfig.portfolio.slice(0, 3);
     <div class="grid lg:grid-cols-3 gap-8 mb-16">
       {featuredProjects.map((project, index) => (
         <div class="card group overflow-hidden animate-on-scroll" style={`animation-delay: ${index * 0.1}s`}>
-          <div class="relative aspect-[4/3] overflow-hidden">
+          <div class="relative aspect-4/3 overflow-hidden">
             <!-- Image placeholder -->
-            <div class="absolute inset-0 bg-gradient-to-br from-primary-200 to-secondary-300 flex items-center justify-center">
+            <div class="absolute inset-0 bg-linear-to-br from-primary-200 to-secondary-300 flex items-center justify-center">
               <div class="text-center text-white">
                 <div class="text-4xl mb-2">🏗️</div>
                 <div class="text-sm opacity-75">{project.title[lang]}</div>
@@ -32,7 +32,7 @@ const featuredProjects = siteConfig.portfolio.slice(0, 3);
             </div>
             
             <!-- Overlay -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <div class="absolute bottom-4 left-4 right-4 text-white">
                 <div class="flex items-center text-sm mb-2">
                   <svg aria-hidden="true" class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -68,12 +68,12 @@ const featuredProjects = siteConfig.portfolio.slice(0, 3);
             
             <div class="flex flex-wrap gap-2 mb-4">
               {project.features[lang].slice(0, 2).map((feature) => (
-                <span class="px-2 py-1 bg-primary-50 text-primary-700 rounded text-xs">
+                <span class="px-2 py-1 bg-primary-50 text-primary-700 rounded-sm text-xs">
                   {feature}
                 </span>
               ))}
               {project.features[lang].length > 2 && (
-                <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">
+                <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded-sm text-xs">
                   +{project.features[lang].length - 2} {t('portfolioPreview.more')}
                 </span>
               )}
