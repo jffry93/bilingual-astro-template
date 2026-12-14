@@ -2,6 +2,7 @@
 import { SEO } from 'astro-seo';
 import { getLangFromUrl, useTranslations } from '../i18n/index';
 import { getAlternateLinks } from '../i18n/utils';
+import { siteConfig } from '../config.js';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/globals.css';
@@ -23,8 +24,9 @@ const alternateLinks = getAlternateLinks(currentPath);
 
 const seoTitle = title || t('meta.home.title');
 const seoDescription = description || t('meta.home.description');
-const seoImage = image || '/og-image.jpg';
+const seoImage = image || siteConfig.seo.ogImage;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const reviews = siteConfig.reviews;
 ---
 
 <!doctype html>
@@ -82,18 +84,21 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			"name": t('seo.siteName'),
 			"description": seoDescription,
 			"url": canonicalURL.href,
-			"logo": new URL('/logo.png', Astro.site).href,
+			"logo": new URL(siteConfig.seo.logo, Astro.site).href,
 			"image": new URL(seoImage, Astro.site).href,
 			"address": {
 				"@type": "PostalAddress",
 				"addressCountry": "CA",
 				"addressRegion": "QC"
 			},
-			"aggregateRating": {
-				"@type": "AggregateRating",
-				"ratingValue": "4.9",
-				"reviewCount": "127"
-			},
+			// Only emitted when real reviews are configured in config.js
+			...(reviews && {
+				"aggregateRating": {
+					"@type": "AggregateRating",
+					"ratingValue": String(reviews.rating),
+					"reviewCount": String(reviews.count)
+				}
+			}),
 			"priceRange": "$$$"
 		})} />
 	</head>

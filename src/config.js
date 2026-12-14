@@ -180,11 +180,8 @@ export const siteConfig = {
       year: "2023",
       size: "1,800 pi² / sq ft",
       duration: "6 mois / months",
-      images: [
-        "/images/portfolio/heritage-plaster-1.jpg",
-        "/images/portfolio/heritage-plaster-2.jpg",
-        "/images/portfolio/heritage-plaster-3.jpg"
-      ],
+      // Add photos to public/images/portfolio/ and list their paths here
+      images: [],
       features: {
         fr: ["Plâtre à la chaux traditionnel", "Techniques d'époque", "Conformité patrimoniale", "Finitions authentiques"],
         en: ["Traditional lime plaster", "Period techniques", "Heritage compliance", "Authentic finishes"]
@@ -204,10 +201,8 @@ export const siteConfig = {
       year: "2023",
       size: "2,200 pi² / sq ft",
       duration: "3 mois / months",
-      images: [
-        "/images/portfolio/venetian-1.jpg",
-        "/images/portfolio/venetian-2.jpg"
-      ],
+      // Add photos to public/images/portfolio/ and list their paths here
+      images: [],
       features: {
         fr: ["Plâtre vénitien authentique", "Effets métalliques", "Finis multicolores", "Design personnalisé"],
         en: ["Authentic Venetian plaster", "Metallic effects", "Multi-color finishes", "Custom design"]
@@ -227,11 +222,8 @@ export const siteConfig = {
       year: "2022",
       size: "12,000 pi² / sq ft",
       duration: "4 mois / months",
-      images: [
-        "/images/portfolio/commercial-stucco-1.jpg",
-        "/images/portfolio/commercial-stucco-2.jpg",
-        "/images/portfolio/commercial-stucco-3.jpg"
-      ],
+      // Add photos to public/images/portfolio/ and list their paths here
+      images: [],
       features: {
         fr: ["Système SEIF complet", "Isolation thermique", "Fini texturé", "Résistance météorologique"],
         en: ["Complete EIFS system", "Thermal insulation", "Textured finish", "Weather resistance"]
@@ -239,7 +231,8 @@ export const siteConfig = {
     }
   ],
 
-  // Testimonials
+  // Testimonials: SAMPLE CONTENT. Replace with real client reviews, used with
+  // their permission, before launch.
   testimonials: [
     {
       id: 1,
@@ -257,7 +250,7 @@ export const siteConfig = {
     },
     {
       id: 2,
-      name: "Propriétaires du Château Frontenac",
+      name: "Famille Lavoie",
       location: {
         fr: "Vieux-Québec, QC",
         en: "Old Quebec, QC"
@@ -362,7 +355,8 @@ export const siteConfig = {
           en: "Master Plasterer and Founder"
         },
         experience: "25+ années",
-        image: "/images/team/pierre.jpg",
+        // Add a photo to public/images/team/ and set its path here
+        image: null,
         bio: {
           fr: "Maître plâtrier avec plus de 25 ans d'expertise en plâtrage traditionnel et restauration patrimoniale.",
           en: "Master plasterer with over 25 years of expertise in traditional plastering and heritage restoration."
@@ -375,7 +369,8 @@ export const siteConfig = {
           en: "Exterior Stucco Specialist"
         },
         experience: "15+ années",
-        image: "/images/team/marc.jpg",
+        // Add a photo to public/images/team/ and set its path here
+        image: null,
         bio: {
           fr: "Expert en systèmes d'isolation extérieure (SEIF) et applications de stucco commercial.",
           en: "Expert in exterior insulation systems (EIFS) and commercial stucco applications."
@@ -388,7 +383,8 @@ export const siteConfig = {
           en: "Decorative Plaster Artisan"
         },
         experience: "12+ années",
-        image: "/images/team/david.jpg",
+        // Add a photo to public/images/team/ and set its path here
+        image: null,
         bio: {
           fr: "Spécialisé en plâtre vénitien et finitions décoratives haut de gamme, alliant art et technique.",
           en: "Specialized in Venetian plaster and high-end decorative finishes, combining art with technique."
@@ -487,8 +483,28 @@ export const siteConfig = {
     }
   ],
 
+  // Review summary shown in the testimonials section and in the search data
+  // (schema.org AggregateRating). Leave as null until the business has real
+  // reviews: publishing invented ratings breaks Google's structured data
+  // policies and can get the site a manual action.
+  // Example: { rating: 4.8, count: 42, source: "Google", url: "https://g.page/r/..." }
+  reviews: null,
+
+  // Extra headline numbers shown under the testimonials, after the years of
+  // experience (company.experience). SAMPLE CONTENT: replace with figures the
+  // business can back up, or set to [] to show only the experience.
+  stats: [
+    { value: "500+", label: { fr: "Projets réalisés", en: "Completed Projects" } },
+    { value: "3", label: { fr: "Générations", en: "Generations" } }
+  ],
+
   // SEO and metadata
   seo: {
+    // Default social sharing image (1200x630) and logo, both in public/.
+    // Replace the placeholder files with the client's own.
+    ogImage: "/og-image.png",
+    logo: "/logo.png",
+
     keywords: {
       fr: [
         "plâtrage Québec",
