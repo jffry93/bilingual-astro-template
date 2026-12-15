@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { env } from 'cloudflare:workers';
 import { siteConfig } from '../../config.js';
 import { defaultLang, isLang, languages, useTranslations, type Lang } from '../../i18n/index';
 
@@ -6,7 +7,7 @@ import { defaultLang, isLang, languages, useTranslations, type Lang } from '../.
 export const prerender = false;
 
 /**
- * Cloudflare Email Service send binding (`send_email` in wrangler.jsonc, named EMAIL).
+ * Cloudflare Email Service send binding (`EMAIL` in cloudflare.config.ts).
  * Typed here because the generated worker types only describe the older raw-MIME API.
  * https://developers.cloudflare.com/email-service/api/send-emails/workers-api/
  */
@@ -67,14 +68,11 @@ function detectLang(formValue: string | undefined, request: Request): Lang {
   return defaultLang;
 }
 
-/** Read a secret from the Cloudflare runtime first, then from .env (astro dev / node). */
-function getSecret(locals: App.Locals, key: string): string | undefined {
-  const runtimeEnv = (locals as { runtime?: { env?: Record<string, unknown> } }).runtime?.env;
-  const fromRuntime = runtimeEnv?.[key];
-  if (typeof fromRuntime === 'string' && fromRuntime) return fromRuntime;
-  const fromBuild = (import.meta.env as Record<string, string | undefined>)[key];
-  return fromBuild || undefined;
-}
+/**
+ * Bindings and secrets from the Worker's env. TURNSTILE_SECRET_KEY is optional, so it isn't
+ * declared in cloudflare.config.ts; it is read when set (Worker secret, or .dev.vars locally).
+ */
+const workerEnv = env as unknown as { EMAIL?: EmailBinding; TURNSTILE_SECRET_KEY?: string };
 
 async function verifyTurnstile(secret: string, token: string, ip: string | null): Promise<boolean> {
   const body = new FormData();
@@ -94,7 +92,7 @@ async function verifyTurnstile(secret: string, token: string, ip: string | null)
   }
 }
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   let t = useTranslations(defaultLang);
   try {
     const formData = await request.formData();
@@ -134,7 +132,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
 
     // Cloudflare Turnstile: enforced whenever TURNSTILE_SECRET_KEY is set.
-    const turnstileSecret = getSecret(locals, 'TURNSTILE_SECRET_KEY');
+    const turnstileSecret = workerEnv.TURNSTILE_SECRET_KEY || undefined;
     if (turnstileSecret) {
       const token = field('cf-turnstile-response');
       const ip = request.headers.get('CF-Connecting-IP');
@@ -143,10 +141,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
       }
     }
 
-    const runtimeEnv = (locals as { runtime?: { env?: { EMAIL?: EmailBinding } } }).runtime?.env;
-    const mailer = runtimeEnv?.EMAIL;
+    const mailer = workerEnv.EMAIL;
     if (!mailer) {
-      console.error('The EMAIL send_email binding is not configured (see wrangler.jsonc).');
+      console.error('The EMAIL send_email binding is not configured (see cloudflare.config.ts).');
       return json({ success: false, message: t('contact.api.sendFailed') }, 500);
     }
 

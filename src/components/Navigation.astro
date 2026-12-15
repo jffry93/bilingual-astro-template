@@ -28,9 +28,9 @@ function isActive(href: string): boolean {
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-20">
       <!-- Logo -->
-      <div class="flex-shrink-0">
+      <div class="shrink-0">
         <a href={getLocalizedPath('/', lang)} class="flex items-center space-x-3 group">
-          <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-600 rounded-lg flex items-center justify-center shadow-construction group-hover:shadow-lg transition-all duration-300">
+          <div class="w-12 h-12 bg-linear-to-br from-primary-500 to-primary-600 rounded-lg flex items-center justify-center shadow-construction group-hover:shadow-lg transition-all duration-300">
             <span class="text-white font-bold text-xl" aria-hidden="true">🏠</span>
           </div>
           <div class="hidden sm:block">
@@ -71,7 +71,7 @@ function isActive(href: string): boolean {
             aria-current={lang === 'fr' ? 'true' : undefined}
             class={`whitespace-nowrap px-3 py-1 rounded-md text-sm font-medium transition-all duration-200 ${
               lang === 'fr' 
-                ? 'bg-white text-primary-600 shadow-sm' 
+                ? 'bg-white text-primary-600 shadow-xs' 
                 : 'text-gray-700 hover:text-primary-600'
             }`}
           >
@@ -85,7 +85,7 @@ function isActive(href: string): boolean {
             aria-current={lang === 'en' ? 'true' : undefined}
             class={`whitespace-nowrap px-3 py-1 rounded-md text-sm font-medium transition-all duration-200 ${
               lang === 'en' 
-                ? 'bg-white text-primary-600 shadow-sm' 
+                ? 'bg-white text-primary-600 shadow-xs' 
                 : 'text-gray-700 hover:text-primary-600'
             }`}
           >
@@ -106,7 +106,7 @@ function isActive(href: string): boolean {
       <div class="xl:hidden">
         <button
           type="button"
-          class="mobile-menu-button p-2 rounded-md text-gray-600 hover:text-primary-600 hover:bg-primary-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-inset"
+          class="mobile-menu-button p-2 rounded-md text-gray-600 hover:text-primary-600 hover:bg-primary-50 focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:ring-inset"
           aria-expanded="false"
           aria-controls="mobile-menu"
         >
@@ -148,7 +148,7 @@ function isActive(href: string): boolean {
             aria-current={lang === 'fr' ? 'true' : undefined}
                 class={`px-2 py-1 rounded text-xs font-medium transition-all duration-200 ${
                   lang === 'fr' 
-                    ? 'bg-white text-primary-600 shadow-sm' 
+                    ? 'bg-white text-primary-600 shadow-xs' 
                     : 'text-gray-700'
                 }`}
               >
@@ -162,7 +162,7 @@ function isActive(href: string): boolean {
             aria-current={lang === 'en' ? 'true' : undefined}
                 class={`px-2 py-1 rounded text-xs font-medium transition-all duration-200 ${
                   lang === 'en' 
-                    ? 'bg-white text-primary-600 shadow-sm' 
+                    ? 'bg-white text-primary-600 shadow-xs' 
                     : 'text-gray-700'
                 }`}
               >

@@ -1,9 +1,283 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/* "base" strategy: style form elements directly, without the plugin's own .form-input
+   and .form-textarea classes, which would clash with the component classes below. */
+@plugin '@tailwindcss/forms' {
+  strategy: 'base';
+}
+@plugin '@tailwindcss/typography';
+
+/* Design tokens (Tailwind 4 reads these instead of tailwind.config).
+   primary 600-900 are dark enough for text and white-on-color buttons to meet
+   WCAG AA contrast (600 on white is 5.4:1). 400-500 are for decoration. */
+@theme {
+  --color-primary-50: #fdf7f0;
+  --color-primary-100: #fbeee1;
+  --color-primary-200: #f6dcc2;
+  --color-primary-300: #f0c599;
+  --color-primary-400: #e8a969;
+  --color-primary-500: #e39344;
+  --color-primary-600: #a3561f;
+  --color-primary-700: #8f4b20;
+  --color-primary-800: #7a3f1b;
+  --color-primary-900: #653418;
+  --color-primary-950: #402313;
+
+  --color-secondary-50: #f4f7fb;
+  --color-secondary-100: #e8eff6;
+  --color-secondary-200: #cbddeb;
+  --color-secondary-300: #9dc2d9;
+  --color-secondary-400: #68a1c3;
+  --color-secondary-500: #4786ab;
+  --color-secondary-600: #376b90;
+  --color-secondary-700: #2e5675;
+  --color-secondary-800: #294962;
+  --color-secondary-900: #263e53;
+  --color-secondary-950: #1a2937;
+
+  --color-accent-50: #f0f9ff;
+  --color-accent-100: #e0f2fe;
+  --color-accent-200: #bae6fd;
+  --color-accent-300: #7dd3fc;
+  --color-accent-400: #38bdf8;
+  --color-accent-500: #0ea5e9;
+  --color-accent-600: #0284c7;
+  --color-accent-700: #0369a1;
+  --color-accent-800: #075985;
+  --color-accent-900: #0c4a6e;
+  --color-accent-950: #082f49;
+
+  --color-maple-50: #fef2f2;
+  --color-maple-100: #fee2e2;
+  --color-maple-200: #fecaca;
+  --color-maple-300: #fca5a5;
+  --color-maple-400: #f87171;
+  --color-maple-500: #ef4444;
+  --color-maple-600: #dc2626;
+  --color-maple-700: #b91c1c;
+  --color-maple-800: #991b1b;
+  --color-maple-900: #7f1d1d;
+  --color-maple-950: #450a0a;
+
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-display: 'Montserrat Variable', Montserrat, system-ui, sans-serif;
+
+  --animate-fade-in: fadeIn 0.5s ease-in-out;
+  --animate-slide-up: slideUp 0.6s ease-out;
+  --animate-float: float 6s ease-in-out infinite;
+
+  --shadow-construction: 0 10px 40px rgba(227, 147, 68, 0.15);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes slideUp {
+    0% {
+      transform: translateY(2rem);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+/* Component styles */
+
+@utility btn {
+  /* Button styles */
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium rounded-lg transition-all duration-200 focus:outline-hidden focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+@utility btn-primary {
+  @apply btn bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500 shadow-construction;
+}
+
+@utility btn-secondary {
+  @apply btn bg-secondary-100 text-secondary-900 hover:bg-secondary-200 focus:ring-secondary-500 border border-secondary-300;
+}
+
+@utility btn-outline {
+  @apply btn bg-transparent text-primary-600 hover:bg-primary-50 border-2 border-primary-600 hover:border-primary-700 focus:ring-primary-500;
+}
+
+@utility btn-maple {
+  @apply btn bg-maple-600 text-white hover:bg-maple-700 focus:ring-maple-500;
+}
+
+@utility card {
+  /* Card styles */
+  @apply bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-primary-500/10;
+}
+
+@utility card-glass {
+  @apply backdrop-blur-md bg-white/80 border border-white/20 shadow-glass;
+}
+
+@utility form-input {
+  /* Form styles */
+  @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors duration-200 bg-white;
+}
+
+@utility form-textarea {
+  @apply form-input resize-none;
+}
+
+@utility form-label {
+  @apply block text-sm font-medium text-gray-700 mb-2;
+}
+
+/* Navigation link with an underline that grows on hover and on the active page.
+   Plain classes (not @utility) because `.active` and `.visible` are state flags,
+   and `visible` is also a built-in Tailwind utility. */
+@layer components {
+  .nav-link {
+    @apply text-gray-700 hover:text-primary-600 font-medium transition-colors duration-200 relative whitespace-nowrap;
+  }
+
+  .nav-link.active {
+    @apply text-primary-600;
+  }
+
+  .nav-link::after {
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary-600 transition-all duration-300;
+    content: '';
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply w-full;
+  }
+}
+
+@utility section {
+  /* Section styles */
+  @apply py-16 lg:py-24;
+}
+
+@utility section-header {
+  @apply text-center mb-12 lg:mb-16;
+}
+
+@utility section-title {
+  @apply text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4;
+}
+
+@utility section-subtitle {
+  @apply text-lg text-gray-600 max-w-2xl mx-auto;
+}
+
+@utility hero-gradient {
+  /* Hero styles */
+  background: linear-gradient(
+    135deg,
+    rgba(246, 220, 194, 0.9) 0%,
+    rgba(232, 169, 105, 0.95) 100%
+  );
+}
+
+@layer components {
+  /* Scroll-in animation; the layout script adds .visible when the element is on screen */
+  .animate-on-scroll {
+    @apply opacity-0 translate-y-8 transition-all duration-700 ease-out;
+  }
+
+  .animate-on-scroll.visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  /* Never hide content from people who turned off motion */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-on-scroll {
+      @apply opacity-100 translate-y-0;
+    }
+  }
+
+  /* Skip link: hidden until it receives keyboard focus */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-white focus:text-primary-800 focus:font-semibold focus:shadow-lg;
+  }
+
+  /* Maple leaf accent after a heading */
+  .maple-accent {
+    position: relative;
+  }
+
+  .maple-accent::before {
+    content: '🍁';
+    content: '🍁' / ''; /* decorative: empty alt text so screen readers skip it */
+    @apply absolute -top-2 -right-2 text-maple-600 text-sm opacity-60;
+  }
+}
+
+/* Utility styles */
+
+@utility text-gradient {
+  background: linear-gradient(135deg, #e39344 0%, #d17d39 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility bg-construction {
+  @apply bg-linear-to-br from-primary-50 to-primary-100;
+}
+
+@utility glass {
+  /* Glass morphism utility */
+  backdrop-filter: blur(16px) saturate(180%);
+  background-color: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(209, 213, 219, 0.3);
+}
+
+@utility scrollbar-thin {
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(227, 147, 68, 0.3) rgba(0, 0, 0, 0.1);
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(227, 147, 68, 0.3);
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgba(227, 147, 68, 0.5);
+  }
+}
 
 /* Base styles */
 @layer base {
+  /* Tailwind 4 dropped the pointer cursor on buttons; keep the v3 behavior */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
   * {
     @apply border-gray-200;
   }
@@ -41,7 +315,7 @@
   /* Focus styles for accessibility: a visible outline for keyboard users only.
      An outline (not a box-shadow ring) also shows in Windows high-contrast mode. */
   :focus-visible {
-    outline: 2px solid theme('colors.primary.700');
+    outline: 2px solid var(--color-primary-700);
     outline-offset: 2px;
   }
 
@@ -63,169 +337,5 @@
   /* Selection styles */
   ::selection {
     @apply bg-primary-200 text-primary-900;
-  }
-}
-
-/* Component styles */
-@layer components {
-  /* Button styles */
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
-  }
-  
-  .btn-primary {
-    @apply btn bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500 shadow-construction;
-  }
-  
-  .btn-secondary {
-    @apply btn bg-secondary-100 text-secondary-900 hover:bg-secondary-200 focus:ring-secondary-500 border border-secondary-300;
-  }
-  
-  .btn-outline {
-    @apply btn bg-transparent text-primary-600 hover:bg-primary-50 border-2 border-primary-600 hover:border-primary-700 focus:ring-primary-500;
-  }
-  
-  .btn-maple {
-    @apply btn bg-maple-600 text-white hover:bg-maple-700 focus:ring-maple-500;
-  }
-  
-  /* Card styles */
-  .card {
-    @apply bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-primary-500/10;
-  }
-  
-  .card-glass {
-    @apply backdrop-blur-md bg-white/80 border border-white/20 shadow-glass;
-  }
-  
-  /* Form styles */
-  .form-input {
-    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors duration-200 bg-white;
-  }
-  
-  .form-textarea {
-    @apply form-input resize-none;
-  }
-  
-  .form-label {
-    @apply block text-sm font-medium text-gray-700 mb-2;
-  }
-  
-  /* Navigation styles */
-  .nav-link {
-    @apply text-gray-700 hover:text-primary-600 font-medium transition-colors duration-200 relative whitespace-nowrap;
-  }
-  
-  .nav-link.active {
-    @apply text-primary-600;
-  }
-  
-  .nav-link::after {
-    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary-600 transition-all duration-300;
-    content: '';
-  }
-  
-  .nav-link:hover::after,
-  .nav-link.active::after {
-    @apply w-full;
-  }
-  
-  /* Section styles */
-  .section {
-    @apply py-16 lg:py-24;
-  }
-  
-  .section-header {
-    @apply text-center mb-12 lg:mb-16;
-  }
-  
-  .section-title {
-    @apply text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4;
-  }
-  
-  .section-subtitle {
-    @apply text-lg text-gray-600 max-w-2xl mx-auto;
-  }
-  
-  /* Hero styles */
-  .hero-gradient {
-    background: linear-gradient(135deg, rgba(246, 220, 194, 0.9) 0%, rgba(232, 169, 105, 0.95) 100%);
-  }
-  
-  /* Animation utilities */
-  .animate-on-scroll {
-    @apply opacity-0 translate-y-8 transition-all duration-700 ease-out;
-  }
-  
-  .animate-on-scroll.visible {
-    @apply opacity-100 translate-y-0;
-  }
-
-  /* Never hide content from people who turned off motion */
-  @media (prefers-reduced-motion: reduce) {
-    .animate-on-scroll {
-      @apply opacity-100 translate-y-0;
-    }
-  }
-
-  /* Skip link: hidden until it receives keyboard focus */
-  .skip-link {
-    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-white focus:text-primary-800 focus:font-semibold focus:shadow-lg;
-  }
-  
-  /* Maple leaf icon utility */
-  .maple-accent {
-    position: relative;
-  }
-  
-  .maple-accent::before {
-    content: '🍁';
-    content: '🍁' / ''; /* decorative: empty alt text so screen readers skip it */
-    @apply absolute -top-2 -right-2 text-maple-600 text-sm opacity-60;
-  }
-}
-
-/* Utility styles */
-@layer utilities {
-  .text-gradient {
-    background: linear-gradient(135deg, #e39344 0%, #d17d39 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  
-  .bg-construction {
-    @apply bg-gradient-to-br from-primary-50 to-primary-100;
-  }
-  
-  /* Glass morphism utility */
-  .glass {
-    backdrop-filter: blur(16px) saturate(180%);
-    background-color: rgba(255, 255, 255, 0.75);
-    border: 1px solid rgba(209, 213, 219, 0.3);
-  }
-  
-  /* Custom scrollbar */
-  .scrollbar-thin {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(227, 147, 68, 0.3) rgba(0, 0, 0, 0.1);
-  }
-  
-  .scrollbar-thin::-webkit-scrollbar {
-    width: 6px;
-  }
-  
-  .scrollbar-thin::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.1);
-    border-radius: 3px;
-  }
-  
-  .scrollbar-thin::-webkit-scrollbar-thumb {
-    background: rgba(227, 147, 68, 0.3);
-    border-radius: 3px;
-  }
-  
-  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    background: rgba(227, 147, 68, 0.5);
   }
 }
