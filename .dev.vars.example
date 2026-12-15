@@ -1,0 +1,7 @@
+# Worker secrets for local development (npm run dev / npm run preview).
+# Copy this file to .dev.vars. In production, set the same secrets in the Cloudflare
+# dashboard (Worker > Settings > Variables and Secrets) or with `cf deploy --secrets-file`.
+
+# Optional: enforces the Cloudflare Turnstile check on /api/contact.
+# Set it together with PUBLIC_TURNSTILE_SITE_KEY in .env.
+# TURNSTILE_SECRET_KEY=0x4AAAAAAA...
